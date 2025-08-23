@@ -1,0 +1,23 @@
+// Diagram for Validity
+digraph {
+	graph [overlap=false rankdir=TB splines=true]
+	node [fontname=Arial fontsize=12 margin=0 shape=none]
+	edge [fontname=Arial fontsize=10]
+	MetrThing [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD BGCOLOR="lightgray" ALIGN="CENTER"><B>MetrThing</B></TD></TR></TABLE>> margin=0]
+	{
+		rank=max
+		Validity [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD BGCOLOR="lightgray" ALIGN="CENTER" PORT="e"><B>Validity</B></TD></TR><TR><TD ALIGN="LEFT">overrunning: string «max 1, only»</TD></TR></TABLE>> margin=0]
+	}
+	subgraph cluster_associated {
+		label="" style=invis
+		Invis [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD></TD></TR></TABLE>> margin=0 style=invis]
+		OverallPeriod [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD BGCOLOR="lightgray" ALIGN="CENTER"><B>OverallPeriod</B></TD></TR></TABLE>> margin=0]
+		"https_//standards.iso.org/iso-iec/5087/-2/ed-1/en/ontology/Code/Code" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD BGCOLOR="lightgray" ALIGN="CENTER"><B>https://standards.iso.org/iso-iec/5087/-2/ed-1/en/ontology/Code/Code</B></TD></TR></TABLE>> margin=0]
+	}
+	Validity -> MetrThing [arrowhead=onormal style=solid]
+	Validity -> Invis [style=invis]
+	Invis -> OverallPeriod [style=invis]
+	OverallPeriod -> "https_//standards.iso.org/iso-iec/5087/-2/ed-1/en/ontology/Code/Code" [style=invis]
+	Validity -> "https_//standards.iso.org/iso-iec/5087/-2/ed-1/en/ontology/Code/Code" [label="«exactly 1, only»\nonProperty: validityStatus" arrowhead=normal style=solid]
+	Validity -> OverallPeriod [label="«exactly 1, only»\nonProperty: validityTimeSpecification" arrowhead=normal style=solid]
+}

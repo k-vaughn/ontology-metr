@@ -1,0 +1,351 @@
+Prefix(:=<https://isotc204.org/ontologies/ofn/transport/metr#>)
+Prefix(dc:=<http://purl.org/dc/elements/1.1/>)
+Prefix(geo:=<https://www.opengis.net/ont/geosparql#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(code:=<https://standards.iso.org/iso-iec/5087/-2/ed-1/en/ontology/Code#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(skos:=<http://www.w3.org/2004/02/skos/core#>)
+Prefix(time:=<https://www.w3.org/2006/time#>)
+Prefix(vann:=<http://purl.org/vocab/vann/>)
+Prefix(terms:=<http://purl.org/dc/terms/>)
+Prefix(schema:=<https://schema.org/>)
+Prefix(genProp:=<https://standards.iso.org/iso-iec/5087/-1/ed-1/en/ontology/GenericProperties#>)
+Prefix(protege:=<http://protege.stanford.edu/ontologies/metadata#>)
+Prefix(data-view:=<http://www.w3.org/2003/g/data-view#>)
+Prefix(partwhole:=<https://standards.iso.org/iso-iec/5087/-1/ed-1/en/ontology/Mereology#>)
+Prefix(transportnetwork:=<https://isotc204.org/25965/transport/transportnetwork#>)
+
+
+Ontology(<https://isotc204.org/ontologies/ofn/transport/metr#>
+Import(<http://www.w3.org/2002/07/owl>)
+Import(<http://www.w3.org/2006/time#2016>)
+Import(<https://standards.iso.org/iso-iec/5087/-1/ed-1/en/ontology/GenericProperties>)
+Import(<https://standards.iso.org/iso-iec/5087/-1/ed-1/en/ontology/Mereology>)
+Import(<https://standards.iso.org/iso-iec/5087/-1/ed-1/en/ontology/GenericProperties/>)
+Import(<https://standards.iso.org/iso-iec/5087/-2/ed-1/en/ontology/Code>)
+Import(<https://standards.iso.org/iso-iec/5087/-2/ed-1/en/ontology/Code/>)
+Import(<https://www.opengis.net/ont/geosparql>)
+Import(<https://www.w3.org/2006/time>)
+
+Declaration(Class(:DaySelector))
+Declaration(Class(:InstanceOfDayWithinMonth))
+Declaration(Class(:JurisdictionalEntity))
+Declaration(Class(:LegalBasis))
+Declaration(Class(:MetrThing))
+Declaration(Class(:NamedArea))
+Declaration(Class(:OverallPeriod))
+Declaration(Class(:Period))
+Declaration(Class(:PublicHoliday))
+Declaration(Class(:RuleMaker))
+Declaration(Class(:SpecialDay))
+Declaration(Class(:TimePeriodOfDay))
+Declaration(Class(:TrafficRegulation))
+Declaration(Class(:TrafficRegulationOrder))
+Declaration(Class(:Validity))
+Declaration(ObjectProperty(:MetrObjectProperty))
+Declaration(ObjectProperty(:applicableDayOfWeek))
+Declaration(ObjectProperty(:applicableDays))
+Declaration(ObjectProperty(:exceptionPeriod))
+Declaration(ObjectProperty(:implementedLocation))
+Declaration(ObjectProperty(:implementedValidity))
+Declaration(ObjectProperty(:issuingAuthority))
+Declaration(ObjectProperty(:legalBasis))
+Declaration(ObjectProperty(:locationByOrder))
+Declaration(ObjectProperty(:publicEvent))
+Declaration(ObjectProperty(:reasonCode))
+Declaration(ObjectProperty(:recurringSpecialDay))
+Declaration(ObjectProperty(:recurringTimePeriodOfDay))
+Declaration(ObjectProperty(:specialDayType))
+Declaration(ObjectProperty(:status))
+Declaration(ObjectProperty(:trafficRegulation))
+Declaration(ObjectProperty(:validPeriod))
+Declaration(ObjectProperty(:validityByOrder))
+Declaration(ObjectProperty(:validityStatus))
+Declaration(ObjectProperty(:validityTimeSpecification))
+Declaration(DataProperty(:MetrDataProperty))
+Declaration(DataProperty(:applicableDayOfMonth))
+Declaration(DataProperty(:applicableMonth))
+Declaration(DataProperty(:applicableWeekOfMonth))
+Declaration(DataProperty(:date))
+Declaration(DataProperty(:endOfPeriod))
+Declaration(DataProperty(:endTimeOfPeriod))
+Declaration(DataProperty(:intersectWithApplicableDays))
+Declaration(DataProperty(:overallEndTime))
+Declaration(DataProperty(:overallStartTime))
+Declaration(DataProperty(:overrunning))
+Declaration(DataProperty(:startOfPeriod))
+Declaration(DataProperty(:startTimeOfPeriod))
+Declaration(DataProperty(:version))
+Declaration(AnnotationProperty(dc:description))
+Declaration(Datatype(xsd:time))
+
+############################
+#   Object Properties
+############################
+
+# Object Property: :applicableDayOfWeek (:applicableDayOfWeek)
+
+SubObjectPropertyOf(:applicableDayOfWeek :MetrObjectProperty)
+
+# Object Property: :applicableDays (:applicableDays)
+
+SubObjectPropertyOf(:applicableDays :MetrObjectProperty)
+
+# Object Property: :exceptionPeriod (:exceptionPeriod)
+
+SubObjectPropertyOf(:exceptionPeriod :MetrObjectProperty)
+
+# Object Property: :implementedLocation (:implementedLocation)
+
+SubObjectPropertyOf(:implementedLocation :MetrObjectProperty)
+
+# Object Property: :implementedValidity (:implementedValidity)
+
+SubObjectPropertyOf(:implementedValidity :MetrObjectProperty)
+
+# Object Property: :issuingAuthority (:issuingAuthority)
+
+AnnotationAssertion(dc:description :issuingAuthority "The entity that issued the instance of the containing class")
+SubObjectPropertyOf(:issuingAuthority :MetrObjectProperty)
+
+# Object Property: :legalBasis (:legalBasis)
+
+SubObjectPropertyOf(:legalBasis :MetrObjectProperty)
+
+# Object Property: :locationByOrder (:locationByOrder)
+
+SubObjectPropertyOf(:locationByOrder :MetrObjectProperty)
+
+# Object Property: :publicEvent (:publicEvent)
+
+SubObjectPropertyOf(:publicEvent :MetrObjectProperty)
+
+# Object Property: :reasonCode (:reasonCode)
+
+AnnotationAssertion(dc:description :reasonCode "A reason justifying the existence of the instance of the class")
+SubObjectPropertyOf(:reasonCode :MetrObjectProperty)
+
+# Object Property: :recurringSpecialDay (:recurringSpecialDay)
+
+SubObjectPropertyOf(:recurringSpecialDay :MetrObjectProperty)
+
+# Object Property: :recurringTimePeriodOfDay (:recurringTimePeriodOfDay)
+
+SubObjectPropertyOf(:recurringTimePeriodOfDay :MetrObjectProperty)
+
+# Object Property: :specialDayType (:specialDayType)
+
+SubObjectPropertyOf(:specialDayType :MetrObjectProperty)
+
+# Object Property: :status (:status)
+
+AnnotationAssertion(dc:description :status "The status of the instance of the containing class")
+SubObjectPropertyOf(:status :MetrObjectProperty)
+
+# Object Property: :trafficRegulation (:trafficRegulation)
+
+SubObjectPropertyOf(:trafficRegulation :MetrObjectProperty)
+
+# Object Property: :validPeriod (:validPeriod)
+
+SubObjectPropertyOf(:validPeriod :MetrObjectProperty)
+
+# Object Property: :validityByOrder (:validityByOrder)
+
+SubObjectPropertyOf(:validityByOrder :MetrObjectProperty)
+
+# Object Property: :validityStatus (:validityStatus)
+
+SubObjectPropertyOf(:validityStatus :MetrObjectProperty)
+
+# Object Property: :validityTimeSpecification (:validityTimeSpecification)
+
+SubObjectPropertyOf(:validityTimeSpecification :MetrObjectProperty)
+
+
+############################
+#   Data Properties
+############################
+
+# Data Property: :applicableDayOfMonth (:applicableDayOfMonth)
+
+SubDataPropertyOf(:applicableDayOfMonth :MetrDataProperty)
+
+# Data Property: :applicableMonth (:applicableMonth)
+
+SubDataPropertyOf(:applicableMonth :MetrDataProperty)
+
+# Data Property: :applicableWeekOfMonth (:applicableWeekOfMonth)
+
+SubDataPropertyOf(:applicableWeekOfMonth :MetrDataProperty)
+
+# Data Property: :date (:date)
+
+SubDataPropertyOf(:date :MetrDataProperty)
+
+# Data Property: :endOfPeriod (:endOfPeriod)
+
+SubDataPropertyOf(:endOfPeriod :MetrDataProperty)
+
+# Data Property: :endTimeOfPeriod (:endTimeOfPeriod)
+
+SubDataPropertyOf(:endTimeOfPeriod :MetrDataProperty)
+
+# Data Property: :intersectWithApplicableDays (:intersectWithApplicableDays)
+
+SubDataPropertyOf(:intersectWithApplicableDays :MetrDataProperty)
+
+# Data Property: :overallEndTime (:overallEndTime)
+
+SubDataPropertyOf(:overallEndTime :MetrDataProperty)
+
+# Data Property: :overallStartTime (:overallStartTime)
+
+SubDataPropertyOf(:overallStartTime :MetrDataProperty)
+
+# Data Property: :overrunning (:overrunning)
+
+SubDataPropertyOf(:overrunning :MetrDataProperty)
+
+# Data Property: :startOfPeriod (:startOfPeriod)
+
+SubDataPropertyOf(:startOfPeriod :MetrDataProperty)
+
+# Data Property: :startTimeOfPeriod (:startTimeOfPeriod)
+
+SubDataPropertyOf(:startTimeOfPeriod :MetrDataProperty)
+
+# Data Property: :version (:version)
+
+SubDataPropertyOf(:version :MetrDataProperty)
+
+
+
+############################
+#   Classes
+############################
+
+# Class: :DaySelector (:DaySelector)
+
+SubClassOf(:DaySelector :MetrThing)
+SubClassOf(:DaySelector ObjectAllValuesFrom(:applicableDayOfWeek <http://www.w3.org/2006/time#DayOfWeek>))
+SubClassOf(:DaySelector ObjectMaxCardinality(6 :applicableDayOfWeek <http://www.w3.org/2006/time#DayOfWeek>))
+SubClassOf(:DaySelector DataAllValuesFrom(:applicableDayOfMonth xsd:gDay))
+SubClassOf(:DaySelector DataAllValuesFrom(:applicableMonth xsd:gMonth))
+SubClassOf(:DaySelector DataMaxCardinality(30 :applicableDayOfMonth xsd:gDay))
+SubClassOf(:DaySelector DataMaxCardinality(11 :applicableMonth xsd:gMonth))
+
+# Class: :InstanceOfDayWithinMonth (:InstanceOfDayWithinMonth)
+
+SubClassOf(:InstanceOfDayWithinMonth :MetrThing)
+
+# Class: :JurisdictionalEntity (:JurisdictionalEntity)
+
+SubClassOf(:JurisdictionalEntity :MetrThing)
+
+# Class: :LegalBasis (:LegalBasis)
+
+SubClassOf(:LegalBasis :MetrThing)
+SubClassOf(:LegalBasis DataAllValuesFrom(:date xsd:date))
+SubClassOf(:LegalBasis DataAllValuesFrom(:version xsd:string))
+SubClassOf(:LegalBasis DataAllValuesFrom(<https://standards.iso.org/iso-iec/5087/-1/ed-1/en/ontology/GenericProperties/hasName> xsd:string))
+SubClassOf(:LegalBasis DataExactCardinality(1 <https://standards.iso.org/iso-iec/5087/-1/ed-1/en/ontology/GenericProperties/hasName> xsd:string))
+SubClassOf(:LegalBasis DataMaxCardinality(1 :date xsd:date))
+SubClassOf(:LegalBasis DataMaxCardinality(1 :version xsd:string))
+
+# Class: :NamedArea (:NamedArea)
+
+SubClassOf(:NamedArea :MetrThing)
+
+# Class: :OverallPeriod (:OverallPeriod)
+
+SubClassOf(:OverallPeriod :MetrThing)
+SubClassOf(:OverallPeriod ObjectAllValuesFrom(:exceptionPeriod :Period))
+SubClassOf(:OverallPeriod ObjectAllValuesFrom(:validPeriod :Period))
+SubClassOf(:OverallPeriod DataAllValuesFrom(:overallEndTime xsd:dateTime))
+SubClassOf(:OverallPeriod DataAllValuesFrom(:overallStartTime xsd:dateTime))
+SubClassOf(:OverallPeriod DataExactCardinality(1 :overallStartTime xsd:dateTime))
+SubClassOf(:OverallPeriod DataMaxCardinality(1 :overallEndTime xsd:dateTime))
+
+# Class: :Period (:Period)
+
+SubClassOf(:Period :MetrThing)
+SubClassOf(:Period ObjectAllValuesFrom(:applicableDays :DaySelector))
+SubClassOf(:Period ObjectAllValuesFrom(:recurringSpecialDay :SpecialDay))
+SubClassOf(:Period ObjectAllValuesFrom(:recurringTimePeriodOfDay :TimePeriodOfDay))
+SubClassOf(:Period DataAllValuesFrom(:endOfPeriod xsd:dateTime))
+SubClassOf(:Period DataAllValuesFrom(:startOfPeriod xsd:dateTime))
+SubClassOf(:Period DataAllValuesFrom(<https://standards.iso.org/iso-iec/5087/-1/ed-1/en/ontology/GenericProperties/hasName> xsd:string))
+SubClassOf(:Period DataMaxCardinality(1 :endOfPeriod xsd:dateTime))
+SubClassOf(:Period DataMaxCardinality(1 :startOfPeriod xsd:dateTime))
+SubClassOf(:Period DataMaxCardinality(1 <https://standards.iso.org/iso-iec/5087/-1/ed-1/en/ontology/GenericProperties/hasName> xsd:string))
+
+# Class: :PublicHoliday (:PublicHoliday)
+
+SubClassOf(:PublicHoliday :SpecialDay)
+SubClassOf(:PublicHoliday DataAllValuesFrom(<https://standards.iso.org/iso-iec/5087/-1/ed-1/en/ontology/GenericProperties/hasName> xsd:string))
+SubClassOf(:PublicHoliday DataExactCardinality(1 <https://standards.iso.org/iso-iec/5087/-1/ed-1/en/ontology/GenericProperties/hasName> xsd:string))
+
+# Class: :RuleMaker (:RuleMaker)
+
+SubClassOf(:RuleMaker :MetrThing)
+
+# Class: :SpecialDay (:SpecialDay)
+
+SubClassOf(:SpecialDay :MetrThing)
+SubClassOf(:SpecialDay ObjectAllValuesFrom(:publicEvent <https://standards.iso.org/iso-iec/5087/-2/ed-1/en/ontology/Code/Code>))
+SubClassOf(:SpecialDay ObjectAllValuesFrom(:specialDayType <https://standards.iso.org/iso-iec/5087/-2/ed-1/en/ontology/Code/Code>))
+SubClassOf(:SpecialDay ObjectExactCardinality(1 :specialDayType <https://standards.iso.org/iso-iec/5087/-2/ed-1/en/ontology/Code/Code>))
+SubClassOf(:SpecialDay ObjectMaxCardinality(1 :publicEvent <https://standards.iso.org/iso-iec/5087/-2/ed-1/en/ontology/Code/Code>))
+SubClassOf(:SpecialDay DataAllValuesFrom(:intersectWithApplicableDays xsd:boolean))
+SubClassOf(:SpecialDay DataExactCardinality(1 :intersectWithApplicableDays xsd:boolean))
+
+# Class: :TimePeriodOfDay (:TimePeriodOfDay)
+
+SubClassOf(:TimePeriodOfDay :MetrThing)
+SubClassOf(:TimePeriodOfDay DataAllValuesFrom(:endTimeOfPeriod xsd:time))
+SubClassOf(:TimePeriodOfDay DataAllValuesFrom(:startTimeOfPeriod xsd:time))
+SubClassOf(:TimePeriodOfDay DataExactCardinality(1 :endTimeOfPeriod xsd:time))
+SubClassOf(:TimePeriodOfDay DataExactCardinality(1 :startTimeOfPeriod xsd:time))
+
+# Class: :TrafficRegulation (:TrafficRegulation)
+
+SubClassOf(:TrafficRegulation :MetrThing)
+
+# Class: :TrafficRegulationOrder (:TrafficRegulationOrder)
+
+AnnotationAssertion(dc:description :TrafficRegulationOrder "legally recognised document that specifies one or more traffic regulations")
+SubClassOf(:TrafficRegulationOrder :MetrThing)
+SubClassOf(:TrafficRegulationOrder ObjectAllValuesFrom(:implementedValidity :Validity))
+SubClassOf(:TrafficRegulationOrder ObjectAllValuesFrom(:issuingAuthority :RuleMaker))
+SubClassOf(:TrafficRegulationOrder ObjectAllValuesFrom(:legalBasis :LegalBasis))
+SubClassOf(:TrafficRegulationOrder ObjectAllValuesFrom(:reasonCode <https://standards.iso.org/iso-iec/5087/-2/ed-1/en/ontology/Code/Code>))
+SubClassOf(:TrafficRegulationOrder ObjectAllValuesFrom(:status <https://standards.iso.org/iso-iec/5087/-2/ed-1/en/ontology/Code/Code>))
+SubClassOf(:TrafficRegulationOrder ObjectAllValuesFrom(:trafficRegulation :TrafficRegulation))
+SubClassOf(:TrafficRegulationOrder ObjectAllValuesFrom(:validityByOrder :Validity))
+SubClassOf(:TrafficRegulationOrder ObjectMinCardinality(1 :trafficRegulation :TrafficRegulation))
+SubClassOf(:TrafficRegulationOrder ObjectExactCardinality(1 :issuingAuthority :RuleMaker))
+SubClassOf(:TrafficRegulationOrder ObjectExactCardinality(1 :status <https://standards.iso.org/iso-iec/5087/-2/ed-1/en/ontology/Code/Code>))
+SubClassOf(:TrafficRegulationOrder ObjectMaxCardinality(1 :implementedValidity :Validity))
+SubClassOf(:TrafficRegulationOrder ObjectMaxCardinality(1 :legalBasis :LegalBasis))
+SubClassOf(:TrafficRegulationOrder ObjectMaxCardinality(1 :validityByOrder :Validity))
+SubClassOf(:TrafficRegulationOrder DataAllValuesFrom(<https://standards.iso.org/iso-iec/5087/-1/ed-1/en/ontology/GenericProperties/hasDescription> xsd:string))
+SubClassOf(:TrafficRegulationOrder DataAllValuesFrom(<https://standards.iso.org/iso-iec/5087/-1/ed-1/en/ontology/GenericProperties/hasIdentifier> xsd:string))
+SubClassOf(:TrafficRegulationOrder DataExactCardinality(1 <https://standards.iso.org/iso-iec/5087/-1/ed-1/en/ontology/GenericProperties/hasIdentifier> xsd:string))
+SubClassOf(:TrafficRegulationOrder DataMaxCardinality(1 <https://standards.iso.org/iso-iec/5087/-1/ed-1/en/ontology/GenericProperties/hasDescription> xsd:string))
+
+# Class: :Validity (:Validity)
+
+SubClassOf(:Validity :MetrThing)
+SubClassOf(:Validity ObjectAllValuesFrom(:validityStatus <https://standards.iso.org/iso-iec/5087/-2/ed-1/en/ontology/Code/Code>))
+SubClassOf(:Validity ObjectAllValuesFrom(:validityTimeSpecification :OverallPeriod))
+SubClassOf(:Validity ObjectExactCardinality(1 :validityStatus <https://standards.iso.org/iso-iec/5087/-2/ed-1/en/ontology/Code/Code>))
+SubClassOf(:Validity ObjectExactCardinality(1 :validityTimeSpecification :OverallPeriod))
+SubClassOf(:Validity DataAllValuesFrom(:overrunning xsd:boolean))
+SubClassOf(:Validity DataMaxCardinality(1 :overrunning xsd:boolean))
+
+
+)

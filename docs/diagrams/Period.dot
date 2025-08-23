@@ -1,0 +1,26 @@
+// Diagram for Period
+digraph {
+	graph [overlap=false rankdir=TB splines=true]
+	node [fontname=Arial fontsize=12 margin=0 shape=none]
+	edge [fontname=Arial fontsize=10]
+	MetrThing [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD BGCOLOR="lightgray" ALIGN="CENTER"><B>MetrThing</B></TD></TR></TABLE>> margin=0]
+	{
+		rank=max
+		Period [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD BGCOLOR="lightgray" ALIGN="CENTER" PORT="e"><B>Period</B></TD></TR><TR><TD ALIGN="LEFT">endOfPeriod: string «max 1, only»</TD></TR><TR><TD ALIGN="LEFT">https://standards.iso.org/iso-iec/5087/-1/ed-1/en/ontology/GenericProperties/hasName: string «max 1, only»</TD></TR><TR><TD ALIGN="LEFT">startOfPeriod: string «max 1, only»</TD></TR></TABLE>> margin=0]
+	}
+	subgraph cluster_associated {
+		label="" style=invis
+		Invis [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD></TD></TR></TABLE>> margin=0 style=invis]
+		DaySelector [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD BGCOLOR="lightgray" ALIGN="CENTER"><B>DaySelector</B></TD></TR></TABLE>> margin=0]
+		SpecialDay [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD BGCOLOR="lightgray" ALIGN="CENTER"><B>SpecialDay</B></TD></TR></TABLE>> margin=0]
+		TimePeriodOfDay [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD BGCOLOR="lightgray" ALIGN="CENTER"><B>TimePeriodOfDay</B></TD></TR></TABLE>> margin=0]
+	}
+	Period -> MetrThing [arrowhead=onormal style=solid]
+	Period -> Invis [style=invis]
+	Invis -> DaySelector [style=invis]
+	DaySelector -> SpecialDay [style=invis]
+	SpecialDay -> TimePeriodOfDay [style=invis]
+	Period -> DaySelector [label="«only»\nonProperty: applicableDays" arrowhead=normal style=solid]
+	Period -> SpecialDay [label="«only»\nonProperty: recurringSpecialDay" arrowhead=normal style=solid]
+	Period -> TimePeriodOfDay [label="«only»\nonProperty: recurringTimePeriodOfDay" arrowhead=normal style=solid]
+}

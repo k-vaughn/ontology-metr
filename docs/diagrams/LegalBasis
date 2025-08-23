@@ -1,0 +1,17 @@
+// Diagram for LegalBasis
+digraph {
+	graph [overlap=false rankdir=TB splines=true]
+	node [fontname=Arial fontsize=12 margin=0 shape=none]
+	edge [fontname=Arial fontsize=10]
+	MetrThing [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD BGCOLOR="lightgray" ALIGN="CENTER"><B>MetrThing</B></TD></TR></TABLE>> margin=0]
+	{
+		rank=max
+		LegalBasis [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD BGCOLOR="lightgray" ALIGN="CENTER" PORT="e"><B>LegalBasis</B></TD></TR><TR><TD ALIGN="LEFT">date: string «max 1, only»</TD></TR><TR><TD ALIGN="LEFT">https://standards.iso.org/iso-iec/5087/-1/ed-1/en/ontology/GenericProperties/hasName: string «exactly 1, only»</TD></TR><TR><TD ALIGN="LEFT">version: string «max 1, only»</TD></TR></TABLE>> margin=0]
+	}
+	subgraph cluster_associated {
+		label="" style=invis
+		Invis [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD></TD></TR></TABLE>> margin=0 style=invis]
+	}
+	LegalBasis -> MetrThing [arrowhead=onormal style=solid]
+	LegalBasis -> Invis [style=invis]
+}
